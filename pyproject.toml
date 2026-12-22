@@ -1,11 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "django-funcache"
-version = "0.1.0"
-description = "Add your description here"
+dynamic = ["version"]
+description = "Function-level caching for Django, invalidated when your models change"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = [
-    "build>=1.2.2.post1",
-    "django>=5.1.8",
-    "twine>=6.1.0",
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["django", "cache", "decorator", "invalidation"]
+classifiers = [
+    "Framework :: Django",
+    "Framework :: Django :: 5.1",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
+dependencies = ["django>=5.1.8"]
+
+[project.urls]
+Repository = "https://github.com/Kimmyungetouh/django-funcache"
+Changelog = "https://github.com/Kimmyungetouh/django-funcache/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = ["build>=1.2.2.post1", "twine>=6.1.0"]
+
+[tool.setuptools.dynamic]
+version = { attr = "funcache.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["funcache*"]

@@ -1,13 +1,3 @@
-# For Python 2/3 compatibility
-from __future__ import absolute_import, division, print_function, unicode_literals
-
-try:
-    # Python 3
-    from typing import Any, Callable, Union, List
-except ImportError:
-    # Python 2 - define dummy types
-    Any = Callable = Union = List = None
-
 import warnings
 from functools import wraps
 from uuid import uuid4

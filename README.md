@@ -1,13 +1,11 @@
 # Django FunCache
 
-A Django app providing function-level caching with parameter-based keys and fixes for temporary file permissions.
+Function-level caching for Django, with keys based on the arguments and results invalidated when your models change.
 
 ## Features
 
 - Function-level caching with parameter-based cache keys
-- Automatic cache key invalidation
-- Compatible with Python 2.7 and Python 3.x
-- Works with Django 1.11 and higher
+- Automatic invalidation when a model is saved or deleted, across all your processes
 
 ## Installation
 
@@ -99,12 +97,15 @@ You can customize the cache timeout:
 CACHE_TIMER = 1800  # 30 MINUTES (default is 1800 seconds/30 minutes)
 ```
 
-## Python 2 and 3 Compatibility
+## Compatibility
 
-This package works with both Python 2.7 and Python 3.x environments. It's tested with:
+Requires Python 3.13+ and Django 5.1.8+. Tested with Django 5.1, 5.2, 6.0 and 6.1.
 
-- Python 2.7 with Django 1.11
-- Python 3.6+ with Django 2.2, 3.2, and 4.x
+## Development
+
+```bash
+python -m django test --settings=tests.settings
+```
 
 ## License
 

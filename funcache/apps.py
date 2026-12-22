@@ -7,5 +7,5 @@ class FuncacheConfig(AppConfig):
     
     def ready(self):
         """Run code when the app is ready."""
-        # Import the tempfile patch module
+        # Connect the signal handlers
         import funcache.signals  # noqa
